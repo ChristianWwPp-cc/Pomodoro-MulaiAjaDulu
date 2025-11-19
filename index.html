@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULAI AJA DULU | Fokus & Tugas</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="stars1"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <div id="clouds1"></div>
+    <div id="clouds2"></div>
+
+    <header class="text-center my-4 container">
+        
+        <div class="header-wrapper d-flex justify-content-center align-items-center mb-2">
+            <h1 id="main-title" class="display-5 fw-bold m-0">MULAI AJA DULU</h1>
+            
+            <div class="theme-switch-wrapper ms-3">
+                <label class="theme-switch" for="theme-toggle">
+                    <input type="checkbox" id="theme-toggle" />
+                    <div class="slider round">
+                        <span class="icon-sun"><i class="fas fa-sun"></i></span>
+                        <span class="icon-moon"><i class="fas fa-moon"></i></span>
+                    </div>
+                </label>
+            </div>
+        </div>
+        
+        <p id="main-tagline" class="lead">Saatnya Meningkatkan Produktivitas Belajar Kamu ✨</p>
+        
+        <button id="tombol-statistik" class="btn btn-outline-primary mt-2">
+            <i class="fas fa-chart-bar me-2"></i> Lihat Statistik
+        </button>
+    </header>
+
+    <main class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <h3 class="card-title mb-3"><i class="fas fa-hourglass-half me-2"></i> Timer Pomodoro</h3>
+                        <h2 id="tampilan-timer" class="display-1 fw-bold my-4">25:00</h2>
+                        <div class="d-grid gap-2 d-sm-block">
+                            <button id="tombol-mulai" class="btn btn-primary btn-lg">Mulai</button>
+                            <button id="tombol-pause" class="btn btn-secondary btn-lg">Pause</button>
+                            <button id="tombol-reset" class="btn btn-danger btn-lg">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="card-title mb-3"><i class="fas fa-clipboard-list me-2"></i> Daftar Tugas</h3>
+                        <form id="form-tugas" class="d-flex mb-3">
+                            <input id="input-tugas" type="text" class="form-control me-2" placeholder="Ketik tugas baru..." required>
+                            <button type="submit" class="btn btn-success">Tambah</button>
+                        </form>
+                        <ul id="daftar-tugas" class="list-group">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div> 
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="card-title mb-3"><i class="fab fa-spotify me-2"></i> Musik Pengiring Fokus</h5>
+                        <p class="card-text text-muted small">Putar musik Lofi agar tetap santai dan fokus.</p>
+                        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main> 
+    
+    <div class="modal fade" id="modal-statistik" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Statistik Sesi Selesai</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p>Ini adalah jumlah sesi Pomodoro (25 menit) yang sudah kamu selesaikan.</p>
+            <canvas id="chart-statistik"></canvas>
+          </div>
+          <div class="modal-footer">
+            <button id="tombol-reset-statistik" type="button" class="btn btn-danger">Reset Statistik</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
